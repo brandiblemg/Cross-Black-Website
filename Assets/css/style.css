@@ -1,23 +1,32 @@
 :root {
-  --orange: #ff5a1f;
-  --orange-hover: #e64a12;
-  --black: #101820;
-  --white: #ffffff;
-  --gray: #97999b;
-  --blue: #7f9db3;
-  --silver: #8a8d8f;
-  --ink: #101820;
+  /* Brand Standards V1.0 palette. Do not tint or add colors. */
+  --orange: #ff5a1f;        /* Cross Orange */
+  --black: #101820;         /* Performance Black */
+  --white: #ffffff;         /* Qualifying White */
+  --gray: #97999b;          /* Industrial Gray (PMS Cool Gray 7 C) */
+  --blue: #7f9db3;          /* Machine Blue (RGB 127,157,179; guide prints #7F9D83, to confirm) */
+  --silver: #8a8d8f;        /* Precision Silver (PMS 877 C) */
+  --ink: var(--black);
+  /* Neutral UI grays kept only where text contrast needs them (WCAG AA). */
   --ink-soft: #3a4450;
-  --muted: #6b7380;
-  --line: #d7dce1;
-  --paper: #ffffff;
-  --paper-deep: #f4f6f8;
+  --muted: #5f6772;
+  --line: var(--silver);
+  --line-dark: var(--silver); /* rules on Performance Black */
+  --paper: var(--white);
+  --paper-deep: var(--white); /* alternate sections separated by rules, not tints */
+  /* Logo sizing: clear space = width of the C = 0.8 x lockup height. */
+  --logo-h: 46px;
+  --logo-clear: calc(var(--logo-h) * 0.8);
   --header-h: 80px;
   --wrap: 1120px;
   --measure: 38rem;
-  --font-display: "Saira Extra Expanded", "Arial Narrow", "Helvetica Neue", sans-serif;
-  --font-headline: "Saira", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Brand fonts first, so licensed Eurostile/Eurostyle webfonts drop in later.
+     Free stand-ins until then: Saira expanded width (headlines, h1-h4), Saira (subheads
+     and labels), Aldrich (body; closest free match to Eurostile Regular). */
+  --font-display: "Eurostyle Extended", "Eurostile Extended", "Eurostyle", "Eurostile", "Saira", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-headline: "Eurostyle", "Eurostile", "Saira", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-subhead: "Eurostyle", "Eurostile", "Saira", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Eurostyle", "Eurostile", "Aldrich", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 *,
@@ -71,6 +80,9 @@ h4 {
 }
 
 h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 800; }
+
+/* Stand-in for Eurostyle Extended: Saira's expanded width (wdth 125). */
+h1, h2, h3, h4 { font-stretch: 125%; }
 h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); }
 h3 { font-size: 1.15rem; }
 
@@ -126,55 +138,20 @@ p { margin: 0 0 1em; }
   color: var(--ink);
 }
 
-.brand img,
-.brand-mark {
-  height: 40px;
+.brand-logo {
+  height: var(--logo-h);
   width: auto;
+  max-width: 100%;
   display: block;
 }
 
-.brand-lockup {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
+/* Clear space around the logo (width of the C) on every side. */
+.site-header .brand {
+  padding: var(--logo-clear) var(--logo-clear) var(--logo-clear) 0;
 }
 
-.brand-name {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--black);
-}
-
-.brand-name b {
-  color: var(--orange);
-  font-weight: inherit;
-}
-
-.brand-name i {
-  font-style: normal;
-  color: var(--orange);
-  padding: 0 1px;
-}
-
-.brand-qualifier {
-  display: none;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.48rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--blue);
-  padding-top: 4px;
-  border-top: 1px solid var(--line);
-}
-
-@media (min-width: 1240px) {
-  .brand-qualifier { display: block; }
+.site-header .header-inner {
+  min-height: calc(var(--logo-h) + 2 * var(--logo-clear));
 }
 
 .site-nav {
@@ -187,10 +164,6 @@ p { margin: 0 0 1em; }
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.site-header .brand-qualifier {
-  display: none;
 }
 
 .site-nav a {
@@ -218,7 +191,7 @@ p { margin: 0 0 1em; }
   color: var(--white);
   text-decoration: none;
   border: 1px solid var(--orange);
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -226,7 +199,7 @@ p { margin: 0 0 1em; }
   cursor: pointer;
 }
 
-.btn:hover { background: var(--orange-hover); border-color: var(--orange-hover); color: var(--white); }
+.btn:hover { background: var(--black); border-color: var(--black); color: var(--white); }
 
 .btn-ghost {
   background: transparent;
@@ -266,7 +239,7 @@ p { margin: 0 0 1em; }
   min-height: 40px;
   padding: 8px 12px;
   font: inherit;
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -321,14 +294,14 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--orange);
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
 }
 
 .hero .lead {
   max-width: 34rem;
   font-size: 1.15rem;
-  color: #d5dbe2;
+  color: var(--white);
   margin-bottom: 36px;
 }
 
@@ -340,7 +313,7 @@ p { margin: 0 0 1em; }
 
 /* Proof */
 .proof {
-  border-bottom: 1px solid #1c2833;
+  border-bottom: 1px solid var(--line-dark);
   background: var(--black);
   color: var(--white);
 }
@@ -355,7 +328,7 @@ p { margin: 0 0 1em; }
 
 .proof-list li {
   padding: 28px 20px;
-  border-right: 1px solid #2a3642;
+  border-right: 1px solid var(--line-dark);
 }
 
 .proof-list li:first-child { padding-left: 0; }
@@ -363,7 +336,7 @@ p { margin: 0 0 1em; }
 
 .proof-list span {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -373,7 +346,7 @@ p { margin: 0 0 1em; }
 }
 
 .proof-list strong {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.04em;
@@ -408,7 +381,7 @@ p { margin: 0 0 1em; }
   text-transform: uppercase;
   color: var(--orange);
   margin: 0 0 14px;
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
 }
 
@@ -422,6 +395,9 @@ p { margin: 0 0 1em; }
 }
 
 .page-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 64px 0 48px;
   border-bottom: 1px solid var(--line);
 }
@@ -506,7 +482,7 @@ p { margin: 0 0 1em; }
 
 .page-jump a {
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -516,7 +492,7 @@ p { margin: 0 0 1em; }
 
 .hero .page-jump a {
   color: var(--white);
-  border-bottom: 1px solid rgba(255, 90, 31, 0.55);
+  border-bottom: 1px solid var(--orange);
   padding-bottom: 2px;
 }
 
@@ -553,7 +529,7 @@ p { margin: 0 0 1em; }
 }
 
 .spec-list h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
   font-size: 0.78rem;
   letter-spacing: 0.08em;
@@ -585,7 +561,7 @@ p { margin: 0 0 1em; }
 }
 
 .std-table th {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
   font-size: 0.62rem;
   letter-spacing: 0.14em;
@@ -594,7 +570,7 @@ p { margin: 0 0 1em; }
 }
 
 .std-table td:first-child {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
   font-size: 0.82rem;
   letter-spacing: 0.04em;
@@ -654,7 +630,7 @@ p { margin: 0 0 1em; }
 }
 
 .group h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
@@ -691,7 +667,7 @@ p { margin: 0 0 1em; }
 .steps li::before {
   counter-increment: step;
   content: counter(step, decimal-leading-zero);
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: 0.04em;
@@ -699,7 +675,7 @@ p { margin: 0 0 1em; }
 }
 
 .steps h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
   font-size: 0.78rem;
   letter-spacing: 0.08em;
@@ -727,7 +703,7 @@ p { margin: 0 0 1em; }
 .timeline li:last-child { border-bottom: 1px solid var(--line); }
 
 .timeline time {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -747,6 +723,9 @@ p { margin: 0 0 1em; }
 .media-well {
   aspect-ratio: 4 / 5;
   background: var(--paper-deep);
+  border-top: 1px solid var(--silver);
+  border-right: 1px solid var(--silver);
+  border-bottom: 1px solid var(--silver);
   display: flex;
   align-items: flex-end;
   padding: 16px;
@@ -755,7 +734,7 @@ p { margin: 0 0 1em; }
 }
 
 .media-well span {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-size: 0.62rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -799,7 +778,7 @@ p { margin: 0 0 1em; }
 .essence p { margin: 0; color: var(--ink-soft); }
 
 .tagline {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -822,7 +801,7 @@ p { margin: 0 0 1em; }
 }
 
 .job h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
   font-size: 0.68rem;
   letter-spacing: 0.12em;
@@ -869,7 +848,7 @@ p { margin: 0 0 1em; }
 
 .field label {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -888,6 +867,7 @@ p { margin: 0 0 1em; }
   color: var(--ink);
   font: inherit;
   border-radius: 0;
+  corner-shape: squircle;
 }
 
 .field textarea { min-height: 120px; resize: vertical; }
@@ -901,7 +881,8 @@ p { margin: 0 0 1em; }
 
 .field-error {
   display: block;
-  color: #b42318;
+  color: var(--black);
+  font-weight: 700;
   font-size: 0.85rem;
   margin-top: 4px;
   min-height: 1.1em;
@@ -916,7 +897,7 @@ p { margin: 0 0 1em; }
 }
 
 .aside-block h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
   font-size: 0.68rem;
   letter-spacing: 0.14em;
@@ -948,7 +929,7 @@ p { margin: 0 0 1em; }
 
 .content-link {
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -963,7 +944,7 @@ p { margin: 0 0 1em; }
 /* Footer */
 .site-footer {
   background: var(--black);
-  color: #c5ccd4;
+  color: var(--white);
   padding: 64px 0 32px;
 }
 
@@ -972,11 +953,11 @@ p { margin: 0 0 1em; }
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 48px;
   padding-bottom: 48px;
-  border-bottom: 1px solid #2a3642;
+  border-bottom: 1px solid var(--line-dark);
 }
 
 .site-footer h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-subhead);
   font-weight: 700;
   font-size: 0.62rem;
   letter-spacing: 0.16em;
@@ -986,29 +967,34 @@ p { margin: 0 0 1em; }
 }
 
 .site-footer p,
-.site-footer li { color: #c5ccd4; }
+.site-footer li { color: var(--white); }
 
 .site-footer a {
-  color: #c5ccd4;
+  color: var(--white);
   text-decoration: none;
 }
 
 .site-footer a:hover { color: var(--orange); }
 
 .footer-brand .brand {
-  margin-bottom: 16px;
+  margin-bottom: var(--logo-clear);
 }
 
-.footer-brand .brand-name,
-.footer-brand .brand-name b {
-  color: var(--white);
+.footer-brand .brand-logo {
+  --logo-h: 50px;
 }
 
-.footer-brand .brand-name i { color: var(--orange); }
+.footer-tagline {
+  font-family: var(--font-subhead);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
 
-.footer-brand .brand-qualifier {
-  color: var(--silver);
-  border-top-color: #2a3642;
+.site-footer .footer-tagline {
+  color: var(--orange);
+  margin-bottom: 12px;
 }
 
 .footer-links {
@@ -1063,7 +1049,7 @@ p { margin: 0 0 1em; }
 .cta-band h2 { color: var(--white); }
 
 .cta-band p {
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--white);
   max-width: 32rem;
 }
 
@@ -1085,7 +1071,7 @@ p { margin: 0 0 1em; }
   .site-nav {
     display: none;
     position: absolute;
-    top: var(--header-h);
+    top: 100%;
     left: 0;
     right: 0;
     background: var(--white);
@@ -1111,7 +1097,7 @@ p { margin: 0 0 1em; }
 
   .proof-list li {
     border-right: 0;
-    border-bottom: 1px solid #2a3642;
+    border-bottom: 1px solid var(--line-dark);
     padding: 20px 16px 20px 0;
   }
 
@@ -1168,5 +1154,69 @@ p { margin: 0 0 1em; }
   .proof-list { grid-template-columns: 1fr; }
   h1 { font-size: 1.85rem; }
   .hero .lead { font-size: 1.05rem; }
-  .brand-name { font-size: 0.78rem; }
+}
+
+/* Tablet: keep the full lockup, a little smaller, beside the nav. */
+@media (max-width: 1100px) and (min-width: 861px) {
+  :root { --logo-h: 38px; }
+  .site-nav ul { gap: 16px; }
+}
+
+/* Mobile: lockup on its own row at full width so AUTOMOTIVE ANALYSIS EXPERTS
+   stays legible; Menu and Request Testing sit on the row below. */
+@media (max-width: 860px) {
+  .site-header .header-inner {
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding-bottom: 12px;
+  }
+
+  .site-header .brand {
+    flex: 1 0 100%;
+    padding: 20px 0 16px;
+  }
+
+  .site-header .brand-logo {
+    height: auto;
+    width: min(100%, 340px);
+  }
+
+  .site-header .menu-toggle { margin-left: 0; }
+  .site-header .btn-header { margin-left: auto; }
+}
+
+/* Light technical grid (graphic language: technical grids), fading out. */
+.hero::before,
+.page-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(138, 141, 143, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 141, 143, 0.16) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 30%, #000 100%);
+}
+
+.hero .wrap,
+.page-head .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* Eyebrows as data callouts: short orange rule ahead of the label. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: "";
+  flex: 0 0 24px;
+  height: 2px;
+  background: currentColor;
 }
